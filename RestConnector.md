@@ -5,7 +5,7 @@ The RestConnector is the most common connector type.
 A RestConnector has the following anatomy: 
 
 ```
-<RestConnector Id="RegexMatches_Success">
+<RestConnector Id="MyConnector" Title="My Connector" HelpUrl="" HelpText="" Hidden="false">
   <Parameters>
   ...
   </Parameters>
@@ -25,7 +25,7 @@ A RestConnector has the following anatomy:
 * [Fetch](#fetch)
 * [Parse](#parse)
 * [Fail](#fail)
-* [Prepare](#prepare)(optional)
+* [Prepare](#prepare) (optional)
 
 ## <a name="parameters"></a>Parameters
 
