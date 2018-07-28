@@ -1,1 +1,83 @@
+[WORK IN PROGRESS]
+
 The RestConnector is the most common connector type. 
+
+A RestConnector has the following anatomy: 
+
+```
+<RestConnector Id="RegexMatches_Success">
+  <Parameters>
+  ...
+  </Parameters>
+  <Fetch>
+  ...
+  </Fetch>
+  <Parse>
+  ...
+  </Parse>
+  <Fail>
+  ...
+  </Fail>
+</RestConnector>
+``` 
+
+* Parameters
+* Fetch
+* Parse
+* Fail 
+* Prepare (optional)
+
+## Parameters
+
+## Fetch
+
+## Parse
+
+### Converters
+
+### Parsers
+
+#### Header
+
+The Header parser can be used to output HTTP response users. With the attribute `name` we specify what response header.
+
+```
+<Parse>
+   <Header Name="Server" Id="Server" Title="Server"/>
+</Parse>
+```
+
+## Fail
+
+Under the `Fail` tag we can list parsers that is used to detect if request failed.
+
+This fail parser will check the HTTP response header `Server` and produce an exception if this value is not equal to `Microsoft-IIS/10.0`.
+
+````
+<Fail>
+  <Header Name="Server" Fail.If="IsNotEqual" Fail.ComparedTo="Microsoft-IIS/10.0" Fail.Action="Exception" Fail.Message="Failed '{0}'."/>
+</Fail>
+````  
+`Fail.If` can have the following values:
+
+* `IsNotEmpty` (default)
+* `IsEmpty`
+* `IsEqual` 
+* `IsNotEqual`
+* `RegexMatches`
+
+Use `Fail.ComparedTo` to compare values. 
+
+`Fail.Action` can have following values
+
+* `EmptyResult`
+  * Produces an empty result. 
+* `Retry`
+  * Use with `Fail.RetryTimes` and `Fail.RetryAfter` (ms). 
+* `Message` (default)
+  * Use with `Fail.Message`
+
+
+
+
+
