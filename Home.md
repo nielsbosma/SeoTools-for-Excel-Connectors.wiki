@@ -1,1 +1,0 @@
-SeoTools interacts with APIs and retrieves data through connectors. 

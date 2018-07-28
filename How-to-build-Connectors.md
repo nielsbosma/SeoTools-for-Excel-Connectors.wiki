@@ -1,0 +1,1 @@
+Using the Connectors in [SeoTools for Excel](https://seotoolsforexcel.com) we can easily integrate almost any HTTP REST API with Excel. 
