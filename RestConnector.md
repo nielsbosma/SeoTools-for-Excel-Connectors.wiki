@@ -68,7 +68,7 @@ This fail parser will check the HTTP response header `Server` and produce an exc
 
 Use `Fail.ComparedTo` to compare values. 
 
-`Fail.Action` can have following values
+`Fail.Action` can have following values:
 
 * `EmptyResult`
   * Produces an empty result. 
