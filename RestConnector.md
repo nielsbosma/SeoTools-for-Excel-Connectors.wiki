@@ -21,19 +21,22 @@ A RestConnector has the following anatomy:
 </RestConnector>
 ``` 
 
-* Parameters
-* Fetch
-* Parse
-* Fail 
-* Prepare (optional)
+* [Parameters](#parameters)
+* [Fetch](#fetch)Fetch
+* [Parse](#parse)Parse
+* [Fail](#fail)Fail 
+* [Prepare](#prepare)Prepare (optional)
 
-## Parameters
+## <a name="parameters"></a>Parameters
 
-## Fetch
+* Text
+* ...
 
-## Parse
+## <a name="fetch"></a>Fetch
 
-### Converters
+## <a name="parse"></a>Parse
+
+### <a name="converters"></a>Converters
 
 ### Parsers
 
@@ -47,7 +50,7 @@ The Header parser can be used to output HTTP response users. With the attribute 
 </Parse>
 ```
 
-## Fail
+## <a name="fail"></a>Fail
 
 Under the `Fail` tag we can list parsers that is used to detect if request failed.
 
@@ -77,7 +80,9 @@ Use `Fail.ComparedTo` to compare values.
 * `Message` (default)
   * Use with `Fail.Message`
 
+## <a name="fail"></a>Prepare
 
+## Miscellaneous
 
 
 
