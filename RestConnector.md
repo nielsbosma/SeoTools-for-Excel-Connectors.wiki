@@ -1,0 +1,1 @@
+The RestConnector is the most common connector type. 
