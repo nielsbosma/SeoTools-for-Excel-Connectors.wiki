@@ -22,10 +22,10 @@ A RestConnector has the following anatomy:
 ``` 
 
 * [Parameters](#parameters)
-* [Fetch](#fetch)Fetch
-* [Parse](#parse)Parse
-* [Fail](#fail)Fail 
-* [Prepare](#prepare)Prepare (optional)
+* [Fetch](#fetch)
+* [Parse](#parse)
+* [Fail](#fail)
+* [Prepare](#prepare)(optional)
 
 ## <a name="parameters"></a>Parameters
 
