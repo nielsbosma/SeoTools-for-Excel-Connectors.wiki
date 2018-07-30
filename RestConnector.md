@@ -20,12 +20,15 @@ A RestConnector has the following anatomy:
   </Fail>
 </RestConnector>
 ``` 
-
+* [RestConnector fields](#fields)
 * [Parameters](#parameters)
 * [Fetch](#fetch)
 * [Parse](#parse)
 * [Fail](#fail)
-* [Prepare](#prepare) (optional)
+   * [Prepare](#prepare) (optional)
+
+## <a id="fields"></a>RestConnector fields
+
 
 ## <a name="parameters"></a>Parameters
 
