@@ -37,6 +37,9 @@ A RestConnector has the following anatomy:
 
 ## <a name="parameters"></a>Parameters
 
+Parameters are sent to APIs via requests and they specify which records we want to retrieve. Use `Parameters` element and its child elements to build user friendly graphical interfaces where users can enter and choose parameter values.
+
+###  <a name="Text"></a>Text
 * Text
 * ...
 
