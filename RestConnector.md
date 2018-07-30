@@ -31,7 +31,7 @@ A RestConnector has the following anatomy:
 ## <a id="fields"></a>RestConnector Fields
 * Id (required) - A unique connector identifier. Can be the same as Title. 
 * Title - A title that will show up in the connector menu. If title is not included, Id will be used instead.
-* HelpUrl - URL to a help page for the particular connector. If possible, link to a particular endpoint in official API documentation.
+* HelpUrl - URL to a help page for the particular connector. If possible, use a link to a particular endpoint in official API documentation.
 * HelpText - Short description of the connector. It's displayed at the top of the connector panel in Excel.
 * Hidden - If set to True, the connector won't appear in the list of connectors in Excel. Used in conjunction with Prepare and Lookup connectors
 
