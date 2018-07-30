@@ -39,9 +39,25 @@ A RestConnector has the following anatomy:
 
 Parameters are sent to APIs via requests and they specify which records we want to retrieve. Use `Parameters` element and its child elements to build user friendly graphical interfaces where users can enter and choose parameter values.
 
-###  <a name="Text"></a>Text
-* Text
-* ...
+
+
+###  <a id="text"></a>Text
+A simple textbox.
+
+###  <a id="number"></a>Number
+Similar to `Text`, but allows only numbers to be entered.
+
+###  <a id="radio"></a>Radio
+A parameter where several values are predefined and user has an option to choose one of them. Useful when there are few possible options (for example "ascending" and "descending" sorting options).
+
+###  <a id="select"></a>Select
+Similar to `Radio`, but the values are displayed in a dropdown box. Useful when there are many possible values to choose from.
+###  <a id="multiselect"></a>MultiSelect
+Similar to select, but multiple values can be selected. Values can be grouped into expandable groups. Currently in development.
+###  <a id="date"></a>Date
+###  <a id="dateinterval"></a>DateInterval
+
+###  <a id="filter"></a>Filter
 
 ## <a name="fetch"></a>Fetch
 
