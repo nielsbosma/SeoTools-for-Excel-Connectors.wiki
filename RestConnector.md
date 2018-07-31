@@ -52,6 +52,15 @@ All parameters support the following attributes:
 ###  <a id="text"></a>Text
 A simple textbox.
 
+Example:
+```
+<Text Id="DomainFilter" Title="Filter by Domain" DefaultValue="" Required="false" Debug.DefaultValue=""/>
+```
+Result:
+![Text](https://i.imgur.com/NzHDtuE.png)
+Attributes
+* `Multiline` - When set to `True`, allows user to enter multiple text lines, instead of one.
+
 ###  <a id="number"></a>Number
 Similar to `Text`, but allows only numbers to be entered.
 
@@ -65,8 +74,10 @@ Similar to `Select`, but multiple values can be selected. Values can be grouped 
 ###  <a id="date"></a>Date
 A parameter that allows user to choose a date.
 ###  <a id="dateinterval"></a>DateInterval
+Allows user to choose a time period between two dates.
 
 ###  <a id="filter"></a>Filter
+Allows creating custom queries. Currently in development.
 
 ## <a name="fetch"></a>Fetch
 
