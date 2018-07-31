@@ -103,7 +103,7 @@ Similar to `Radio`, but the values are displayed in a dropdown box. Useful when 
 ```
 
 Result:
-[Select parameter](https://i.imgur.com/IerkRF3.png)
+![Select parameter](https://i.imgur.com/IerkRF3.png)
 
 ###  <a id="multiselect"></a>MultiSelect
 Similar to `Select`, but multiple values can be selected. Values can be grouped into expandable groups. Currently in development.
