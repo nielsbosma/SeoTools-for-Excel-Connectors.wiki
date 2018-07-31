@@ -55,6 +55,7 @@ We can use `@(Model.Email)` inside Fetch.Url:
  </Fetch.Url>
 </Fetch>
 ```
+If user enters `johndoe@gmail.com`, the connector will fetch data from ```https://api.stripe.com/v1/customers?email=johndoe@gmail.com```.
 
 All parameters support the following attributes:
 * `Id` **(required)** - A unique identifier.
@@ -68,15 +69,15 @@ All parameters support the following attributes:
 ###  <a id="text"></a>Text
 A simple textbox.
 
-Example:
+**Example:**
 ```xml
 <Text Id="Email" Title="Filter by email" Required="true" HelpText="A filter on the list based on the customer’s email field"/>
 ```
-Result:
+**Result:**
 
-![Text](https://i.imgur.com/NzHDtuE.png)
+![Text parameter](https://i.imgur.com/gQzjgxv.png)
 
-Attributes:
+**Attributes:**
 
 * `Multiline` - When set to `True`, allows user to enter multiple text lines, instead of one.
 
@@ -88,6 +89,22 @@ A parameter where several values are predefined and user has an option to choose
 
 ###  <a id="select"></a>Select
 Similar to `Radio`, but the values are displayed in a dropdown box. Useful when there are many possible values to choose from.
+
+**Example:**
+```xml
+<Select Id="TxType" Title="Transaction Type" Required="false" DefaultValue="all">
+  <DataSource>
+    <Item Id="all" Title="All"/>
+    <Item Id="charge" Title="Charge"/>
+    <Item Id="refund" Title="Refund"/>
+    <Item Id="payment" Title="Payment"/>
+  </DataSource>
+</Select>
+```
+
+Result:
+[Select parameter](https://i.imgur.com/IerkRF3.png)
+
 ###  <a id="multiselect"></a>MultiSelect
 Similar to `Select`, but multiple values can be selected. Values can be grouped into expandable groups. Currently in development.
 ###  <a id="date"></a>Date
