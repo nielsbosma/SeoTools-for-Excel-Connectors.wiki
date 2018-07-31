@@ -105,6 +105,7 @@ A parameter where several values are predefined and user has an option to choose
 </Radio>
 ```
 **Result:**
+
 ![Radio parameter](https://i.imgur.com/FXzxASe.png)
 
 ###  <a id="select"></a>Select
@@ -140,6 +141,7 @@ A parameter that allows user to choose a date.
 ```
 
 **Result:**
+
 ![Date parameter](https://i.imgur.com/M6O9bI8.png)
 
 ###  <a id="dateinterval"></a>DateInterval
