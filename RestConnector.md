@@ -29,7 +29,7 @@ A RestConnector has the following anatomy:
    * [Prepare](#prepare) (optional)
 
 ## <a id="fields"></a>RestConnector Fields
-* `Id` (required) - A unique connector identifier. Can be the same as Title. 
+* `Id` **(required)** - A unique connector identifier. Can be the same as Title. 
 * `Title` - A title that will show up in the connector menu. If title is not included, Id will be used instead.
 * `HelpUrl` - URL to a help page for the particular connector. If possible, use a link to a particular endpoint in official API documentation.
 * `HelpText` - Short description of the connector. It's displayed at the top of the connector panel in Excel.
@@ -38,8 +38,16 @@ A RestConnector has the following anatomy:
 ## <a name="parameters"></a>Parameters
 
 Parameters are sent to APIs via requests and they specify which records we want to retrieve. Use `Parameters` element and its child elements to build user friendly graphical interfaces where users can enter and choose parameter values.
+The values can be inserted into URLs inside `Fetch.Url`, as well as `RequestBody` for POST requests.
 
-
+All parameters support the following attributes:
+* `Id` **(required)** - A unique identifier.
+* `Title` - A title that is shown above the parameter in the connector's graphical interface. Can be different from `Id`. Doesn't have to be unique.
+* `Required` - Default is `False`. When set to `True`, user is stopped and warned when clicking the *Insert* button. This should always be set to true for parameters that are mandatory for specific API endpoints.
+* `DefaultValue` - When this is defined, it shows up as a default value for the specific parameter in the graphical interface (the user can change it).
+* `Debug.DefaultValue` - Same as `DefaultValue`, but only works when Debug Mode is enabled in SeoTools. 
+* `HelpText` - A short description for the parameter. When this is defined, a question mark icon appears next to the title and when user hovers the mouse over it, the `HelpText` is shown in a tooltip.
+* `HelpUrl` - A URL that contains help for this specific field. 
 
 ###  <a id="text"></a>Text
 A simple textbox.
@@ -53,8 +61,9 @@ A parameter where several values are predefined and user has an option to choose
 ###  <a id="select"></a>Select
 Similar to `Radio`, but the values are displayed in a dropdown box. Useful when there are many possible values to choose from.
 ###  <a id="multiselect"></a>MultiSelect
-Similar to select, but multiple values can be selected. Values can be grouped into expandable groups. Currently in development.
+Similar to `Select`, but multiple values can be selected. Values can be grouped into expandable groups. Currently in development.
 ###  <a id="date"></a>Date
+A parameter that allows user to choose a date.
 ###  <a id="dateinterval"></a>DateInterval
 
 ###  <a id="filter"></a>Filter
