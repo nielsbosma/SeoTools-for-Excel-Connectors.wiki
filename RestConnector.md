@@ -89,6 +89,7 @@ Similar to `Text`, but allows only numbers to be entered.
 <Number Id="Year" Title="Year" Required="true" DefaultValue="2016"/>
 ```
 **Result:**
+
 ![Number parameter](https://i.imgur.com/EFfnxYy.png)
 
 ###  <a id="radio"></a>Radio
