@@ -38,7 +38,23 @@ A RestConnector has the following anatomy:
 ## <a name="parameters"></a>Parameters
 
 Parameters are sent to APIs via requests and they specify which records we want to retrieve. Use `Parameters` element and its child elements to build user friendly graphical interfaces where users can enter and choose parameter values.
-The values can be inserted into URLs inside `Fetch.Url`, as well as `RequestBody` for POST requests.
+
+The values can be inserted into URLs inside `Fetch.Url`, as well as `RequestBody` for POST requests. Use `@(Model.ParameterId)` to insert a value from a specific parameter. For example, if the following parameter is defined:
+
+```
+<Text Id="Email" Title="Filter by email" Required="true" HelpText="A filter on the list based on the customer’s email field"/>
+```
+We can use `@(Model.Email)` inside Fetch.Url:
+```
+<Fetch>
+ <Fetch.Url>
+  <![CDATA[
+   https://api.stripe.com/v1/customers?email=@(Model.Email)
+  ]]>
+ </Fetch.Url>
+</Fetch>
+```
+
 
 All parameters support the following attributes:
 * `Id` **(required)** - A unique identifier.
@@ -54,7 +70,7 @@ A simple textbox.
 
 Example:
 ```
-<Text Id="DomainFilter" Title="Filter by Domain" DefaultValue="" Required="false" Debug.DefaultValue=""/>
+<Text Id="Email" Title="Filter by email" Required="true" HelpText="A filter on the list based on the customer’s email field"/>
 ```
 Result:
 ![Text](https://i.imgur.com/NzHDtuE.png)
