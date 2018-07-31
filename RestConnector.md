@@ -147,6 +147,16 @@ Allows creating custom queries. Currently in development.
 
 ### Parsers
 
+#### JsonPath
+Used for parsing [JSON](https://en.wikipedia.org/wiki/JSON) data. The majority of all APIs return data in JSON format. 
+
+#### XPath
+[XPath](https://en.wikipedia.org/wiki/XPath) (XML Path Language) is a language for querying XML data. We use XPath parsers to parse XML API responses, as well as HTML (regular webpages). 
+
+##### Parsing Json with XPath parser
+Starting with SeoTools version 8.0.15, it's possible to use XPath parser (with XPath expressions) to query JSON data. JSONPath is very limited and sometimes it's impossible to query data the way we want to (or when API creators don't adhere to best practices). In such cases, it can be advantageous to use XPath.
+
+#### Compute
 #### Header
 
 The Header parser can be used to output HTTP response users. With the attribute `name` we specify what response header.
