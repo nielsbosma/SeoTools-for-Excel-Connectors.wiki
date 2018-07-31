@@ -102,16 +102,40 @@ Similar to `Radio`, but the values are displayed in a dropdown box. Useful when 
 </Select>
 ```
 
-Result:
+**Result:**
+
 ![Select parameter](https://i.imgur.com/IerkRF3.png)
 
 ###  <a id="multiselect"></a>MultiSelect
 Similar to `Select`, but multiple values can be selected. Values can be grouped into expandable groups. Currently in development.
 ###  <a id="date"></a>Date
 A parameter that allows user to choose a date.
+
+**Attributes:**
+* `Nullable` - If set to true, the value evaluates to `null` when no value is selected. We can then use `Utils.IsNullDate(Model.DateParameterId)` to test if user hasn't chosen a date.
+
+**Example:**
+```xml
+<Date Id="DisplayDate" Title="Date" Required="false" Nullable="true" HelpText="Local Time of the From Time Zone."/>
+```
+
+**Result:**
+![Date parameter](https://i.imgur.com/M6O9bI8.png)
+
 ###  <a id="dateinterval"></a>DateInterval
 Allows user to choose a time period between two dates.
 
+**Attributes:**
+* `Nullable` - If set to true, the value evaluates to `null` when no value is selected.
+
+**Example:**
+```xml
+<DateInterval Id="DateInterval" Title="Interval" Required="false" Nullabe="true"/>
+```
+
+**Result:**
+
+![DateInterval parameter](https://i.imgur.com/RuDVmVS.png)
 ###  <a id="filter"></a>Filter
 Allows creating custom queries. Currently in development.
 
