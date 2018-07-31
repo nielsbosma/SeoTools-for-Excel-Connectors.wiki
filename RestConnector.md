@@ -84,8 +84,28 @@ A simple textbox.
 ###  <a id="number"></a>Number
 Similar to `Text`, but allows only numbers to be entered.
 
+**Example:**
+```xml
+<Number Id="Year" Title="Year" Required="true" DefaultValue="2016"/>
+```
+**Result:**
+![Number parameter](https://i.imgur.com/EFfnxYy.png)
+
 ###  <a id="radio"></a>Radio
 A parameter where several values are predefined and user has an option to choose one of them. Useful when there are few possible options (for example "ascending" and "descending" sorting options).
+
+**Example:**
+```xml
+<Radio Id="Order" Title="Order by" DefaultValue="relevance" Required="false" HelpText="">
+  <DataSource>
+    <Item Id="relevance" Title="Relevance"/>
+    <Item Id="population" Title="Population"/>
+    <Item Id="elevation" Title="Elevation"/>
+  </DataSource>
+</Radio>
+```
+**Result:**
+![Radio parameter](https://i.imgur.com/FXzxASe.png)
 
 ###  <a id="select"></a>Select
 Similar to `Radio`, but the values are displayed in a dropdown box. Useful when there are many possible values to choose from.
