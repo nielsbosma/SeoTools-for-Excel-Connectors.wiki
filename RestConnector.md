@@ -4,7 +4,7 @@ The RestConnector is the most common connector type.
 
 A RestConnector has the following anatomy: 
 
-```
+```xml
 <RestConnector Id="MyConnector" Title="My Connector" HelpUrl="" HelpText="" Hidden="false">
   <Parameters>
   ...
@@ -19,7 +19,8 @@ A RestConnector has the following anatomy:
   ...
   </Fail>
 </RestConnector>
-``` 
+```
+
 * [Fields](#fields)
 * [Inner elements](#parameters)
    * [Parameters](#parameters)
@@ -41,11 +42,11 @@ Parameters are sent to APIs via requests and they specify which records we want 
 
 The values can be inserted into URLs inside `Fetch.Url`, as well as `RequestBody` for POST requests. Use `@(Model.ParameterId)` to insert a value from a specific parameter. For example, if the following parameter is defined:
 
-```
+```xml
 <Text Id="Email" Title="Filter by email" Required="true" HelpText="A filter on the list based on the customer’s email field"/>
 ```
 We can use `@(Model.Email)` inside Fetch.Url:
-```
+```xml
 <Fetch>
  <Fetch.Url>
   <![CDATA[
@@ -54,7 +55,6 @@ We can use `@(Model.Email)` inside Fetch.Url:
  </Fetch.Url>
 </Fetch>
 ```
-
 
 All parameters support the following attributes:
 * `Id` **(required)** - A unique identifier.
@@ -69,12 +69,15 @@ All parameters support the following attributes:
 A simple textbox.
 
 Example:
-```
+```xml
 <Text Id="Email" Title="Filter by email" Required="true" HelpText="A filter on the list based on the customer’s email field"/>
 ```
 Result:
+
 ![Text](https://i.imgur.com/NzHDtuE.png)
-Attributes
+
+Attributes:
+
 * `Multiline` - When set to `True`, allows user to enter multiple text lines, instead of one.
 
 ###  <a id="number"></a>Number
