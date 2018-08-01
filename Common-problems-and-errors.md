@@ -15,7 +15,7 @@ ___
 
 **Solution:** Scroll down to the bottom of the error window. You'll see a list of specific errors you need to fix.
 
-![Failed to compile](https://i.imgur.com/l82l8a8.png)
+![Failed to compile](https://i.imgur.com/BJEN7cy.png)
 ___
 
 **Error:** `No overload for method 'Write' takes 0 arguments`
