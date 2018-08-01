@@ -26,6 +26,7 @@ A RestConnector has the following anatomy:
    * [Parameters](#parameters)
      * [Text](#text)
      * [Number](#number)
+     * [Checkbox](#checkbox)
      * [Radio](#radio)
      * [Select](#select)
      * [MultiSelect](#multiselect)
@@ -99,6 +100,17 @@ Similar to `Text`, but allows only numbers to be entered.
 **Result:**
 
 ![Number parameter](https://i.imgur.com/EFfnxYy.png)
+
+###  <a id="checkbox"></a>Checkbox
+A simple checkbox with True/False value.
+
+**Example:**
+```xml
+<Checkbox Id="Active" Title="Only return active products" DefaultValue="False" HelpText=""/>
+```
+**Result:**
+
+![Checkbox parameter](https://i.imgur.com/7Z0QA7n.png)
 
 ###  <a id="radio"></a>Radio
 A parameter where several values are predefined and user has an option to choose one of them. Useful when there are few possible options (for example "ascending" and "descending" sorting options).
