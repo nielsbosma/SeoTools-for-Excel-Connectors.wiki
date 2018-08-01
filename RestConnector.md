@@ -1,6 +1,6 @@
 [WORK IN PROGRESS]
 
-The RestConnector is the most common connector type. 
+The RestConnector is the most common connector type. It is used for retrieving and parsing data via HTTP requests.
 
 A RestConnector has the following anatomy: 
 
@@ -34,6 +34,12 @@ A RestConnector has the following anatomy:
      * [DateInterval](#dateinterval)
      * [Filter](#filter)
    * [Fetch](#fetch)
+     * [HttpSettings](#httpsettings)
+       * [RequestMethod](#requestmethod)
+       * [RequestContentType](#requestcontenttype)
+       * [RequestHeaders](#requestheaders)
+       * [RequestForm](#requestform)
+       * [RequestBody](#requestbody)
    * [Parse](#parse)
    * [Fail](#fail)
    * [Prepare](#prepare) (optional)
@@ -183,6 +189,50 @@ Allows user to choose a time period between two dates.
 Allows creating custom queries. Currently in development.
 
 ## <a name="fetch"></a>Fetch
+
+### <a name="httpsettings"></a>HttpSettings
+The HttpSettings element contains elements that modify the connector's HTTP request. Use these when a request requires specific headers, authentication, method different than GET, or a specific body.
+
+#### <a name="#requestmethod"></a>RequestMethod
+Used to specify an [HTTP Request Method](https://en.wikipedia.org/wiki/Hypertext_Transfer_Protocol#Request_methods) (aka HTTP verb). Mostly used with `POST` value, but other values are supported too. Default value is `GET`.
+
+**Example:**
+```xml
+<HttpSettings>
+  <RequestMethod>POST</RequestMethod>
+</HttpSettings>
+```
+#### <a name="#requestcontenttype"></a>RequestContentType
+
+#### <a name="#requestheaders">RequestHeaders</a>
+
+#### <a name="#requestform">RequestForm</a>
+Generates proper field values for a form (such as a login form). Use it with `RequestMethod` set to `POST` and appropriate `RequestContentType`.
+
+Use `Param` elements inside `RequestForm` for form fields. The `Name` attribute specifies the form field name
+
+**Example:**
+If we wanted to submit the following login form:
+```html
+<form action="/login" method="POST">
+  <input id="loginUsername" type="text" name="username"/>
+  <input id="loginPassword" type="password" name="password"/>
+</form>
+```
+The HttpSettings would look like this:
+```xml
+<HttpSettings>
+  <RequestContentType>application/x-www-form-urlencoded</RequestContentType>
+  <RequestMethod>POST</RequestMethod>
+  <RequestForm>
+    <Param Name='username'>@(Model.Username)</Param>
+    <Param Name='password'>@(Model.Password)</Param>
+  </RequestForm>
+</HttpSettings>
+```
+
+#### <a name="#requestbody">RequestBody</a>
+
 
 ## <a name="parse"></a>Parse
 
