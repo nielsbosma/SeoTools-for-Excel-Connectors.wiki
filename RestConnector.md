@@ -203,8 +203,23 @@ Used to specify an [HTTP Request Method](https://en.wikipedia.org/wiki/Hypertext
 </HttpSettings>
 ```
 #### <a name="#requestcontenttype"></a>RequestContentType
+Sets the request [Content Type](https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Content-Type) to one specified inside the element.
+
+**Example:**
+```xml
+<RequestContentType>application/json</RequestContentType>
+```
 
 #### <a name="#requestheaders">RequestHeaders</a>
+Generates [HTTP request headers](https://en.wikipedia.org/wiki/List_of_HTTP_header_fields). Useful for authentication, CSRF tokens, and other headers that the server might require. Add `Header` element inside this element for each additional header. Set the attribute `Name` to header name and value to header value.
+
+**Example:**
+```xml
+<RequestHeaders>
+  <Header Name="User-Agent">SeoToolsForExcel</Header>
+  <Header Name='Authorization'>Bearer @(Model.ApiKey)</Header>
+</RequestHeaders>
+```
 
 #### <a name="#requestform">RequestForm</a>
 Generates proper field values for a form (such as a login form). Use it with `RequestMethod` set to `POST` and appropriate `RequestContentType`.
@@ -232,7 +247,20 @@ The HttpSettings would look like this:
 ```
 
 #### <a name="#requestbody">RequestBody</a>
-
+Creates a request body. Useful when the server expects a specific body (for example a JSON object)
+**Example;**
+```xml
+<HttpSettings>
+  <RequestBody>
+    <![CDATA[
+    {
+      "key": "@(Model.ApiKey)",
+      "tag": "@(Model.Tag)"
+    }
+    ]]>
+  </RequestBody>
+</HttpSettings>
+```
 
 ## <a name="parse"></a>Parse
 
