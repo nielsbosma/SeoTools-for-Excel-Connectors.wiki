@@ -41,6 +41,8 @@ A RestConnector has the following anatomy:
        * [RequestForm](#requestform)
        * [RequestBody](#requestbody)
    * [Parse](#parse)
+     * [Parsers](#parsers)
+     * [Converters](#converters)
    * [Fail](#fail)
    * [Prepare](#prepare) (optional)
 
@@ -264,9 +266,7 @@ Creates a request body. Useful when the server expects a specific body (for exam
 
 ## <a name="parse"></a>Parse
 
-### <a name="converters"></a>Converters
-
-### Parsers
+### <a name="parsers></a>Parsers
 
 #### JsonPath
 Used for parsing [JSON](https://en.wikipedia.org/wiki/JSON) data. The majority of all APIs return data in JSON format. 
@@ -287,6 +287,31 @@ The Header parser can be used to output HTTP response users. With the attribute 
    <Header Name="Server" Id="Server" Title="Server"/>
 </Parse>
 ```
+
+### <a name="converters"></a>Converters
+
+`Converter` is an attribute used in parser tags (`JsonPath`, `XPath`, etc). It sets the format of the sheet column that the parser corresponds to. If not specifically set, `Auto` value is used and SeoTools tries to guess the format based on the value of the data. We recommend setting specific converters for rows with known data type.
+
+* **String** - Converts value to a text String. Use this for regular text.
+* **Bool** - Converts value to Boolean (true/false).
+* **Int** - Converts number into Integer. Supports values from -2,147,483,648 to -2,147,483,648.
+* **Double** - Converts number into Double. Use this for large numbers and decimals.
+* **DateTime** - Converts date and time into Excel date type. If the value is in Unix timestamp format, add a `Converter.SourceFormat` attribute 
+* **Auto** - Detects data type automatically and converts it. It's preferrable to use type-specific converters, if you know the data type, because they're faster.
+
+#### Converter.SourceFormat attribute
+Used to set DateTime format for source data. Use this along with `DateTime` converter, only when `DateTime` can't properly parse a row by itself.
+
+* If source data is a [Unix timestamp](https://en.wikipedia.org/wiki/Unix_time) (aka POSIX, Unix Epoch Time), use `Converter.SourceFormat="Unix"`
+```xml
+<JsonPath Title="Created" Id="Created" Expr="created_time" Converter="DateTime" Converter.SourceFormat="Unix" HelpText=""/>
+```
+* If the DateTime can't guess the source format automatically, use `Converter.SourceFormat=""` with a custom [Standard date format](https://docs.microsoft.com/en-us/dotnet/standard/base-types/standard-date-and-time-format-strings)
+```xml
+<JsonPath Expr="created_at" Id="Created" Title="Created" Converter="DateTime" Converter.SourceFormat="ddd MMM dd HH:mm:ss +ffff yyyy"/>
+```
+
+#### Converter.ResultFormat attribute
 
 ## <a name="fail"></a>Fail
 
