@@ -266,7 +266,7 @@ Creates a request body. Useful when the server expects a specific body (for exam
 
 ## <a name="parse"></a>Parse
 
-### <a name="parsers></a>Parsers
+### <a name="parsers"></a>Parsers
 
 #### JsonPath
 Used for parsing [JSON](https://en.wikipedia.org/wiki/JSON) data. The majority of all APIs return data in JSON format. 
