@@ -33,6 +33,7 @@ A RestConnector has the following anatomy:
      * [Date](#date)
      * [DateInterval](#dateinterval)
      * [Filter](#filter)
+     * [Reusing Items in multiple parameters](#reusing-items)
    * [Fetch](#fetch)
      * [HttpSettings](#httpsettings)
        * [RequestMethod](#requestmethod)
@@ -121,7 +122,7 @@ A simple checkbox with True/False value.
 ![Checkbox parameter](https://i.imgur.com/7Z0QA7n.png)
 
 ###  <a id="radio"></a>Radio
-A parameter where several values are predefined and user has an option to choose one of them. Useful when there are few possible options (for example "ascending" and "descending" sorting options).
+A parameter where several values are predefined and user has an option to choose one of them. Useful when there are few possible options (for example "ascending" and "descending" sorting options). Radio must have a `DataSource` element which itself should contain at least one `Item` element. Each `Item` is displayed as a choice in the user interface. The `Id` attribute is the value and `Title` is the text that shows up in the interface.
 
 **Example:**
 ```xml
@@ -138,7 +139,7 @@ A parameter where several values are predefined and user has an option to choose
 ![Radio parameter](https://i.imgur.com/FXzxASe.png)
 
 ###  <a id="select"></a>Select
-Similar to `Radio`, but the values are displayed in a dropdown box. Useful when there are many possible values to choose from.
+Similar to `Radio`, but the values are displayed in a dropdown box. Useful when there are many possible values to choose from. The syntax for inner elements `DataSource` and `Item` is exactly the same as with `Radio`.
 
 **Example:**
 ```xml
@@ -189,6 +190,44 @@ Allows user to choose a time period between two dates.
 ![DateInterval parameter](https://i.imgur.com/RuDVmVS.png)
 ###  <a id="filter"></a>Filter
 Allows creating custom queries. Currently in development.
+
+###  <a id="reusing-items"></a>Reusing Items in multiple parameters
+It's possible to write a single set of items and reuse it in multiple Select and Radio parameters. This is useful when multiple connectors/API endpoints require the same parameter, such as sorting direction (asc/desc) or languages. To achieve this, a `Resource` element containing `Item`s has to be added to `Resources`, which itself is on the same level as `RestConnector`s.
+
+**Example:**
+```xml
+<?xml version="1.0" encoding="utf-8" ?>
+<Suite Category="..." Title="..." Id="..." RequireVersion="7.0.0" SourceUrl="..." HelpUrl="...">
+  <Resources>
+    <Resource Id="Languages">
+      <Item Id="en" Title="English">
+      <Item Id="fr" Title="French">
+    </Resource>
+  </Resources>
+  
+  <RestConnector Id="Connector1">
+    <Parameters>
+        <Select Id="Language">
+          <DataSource>
+            <Resource Id="Languages"/>
+          </DataSource>
+        </Select>
+    </Parameters>
+  </RestConnector>
+
+  <RestConnector Id="Connector2">
+    <Parameters>
+        <Radio Id="Language">
+          <DataSource>
+            <Resource Id="Languages"/>
+          </DataSource>
+        </Radio>
+    </Parameters>
+  </RestConnector>
+</Suite>
+```
+
+Both the Select in Connector1 and Radio in Connector2 will have the same two choices.
 
 ## <a name="fetch"></a>Fetch
 
