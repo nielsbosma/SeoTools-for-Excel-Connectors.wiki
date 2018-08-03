@@ -2,6 +2,8 @@
 
 The RestConnector is the most common connector type. It is used for retrieving and parsing data via HTTP requests.
 
+![RestConnector](https://raw.githubusercontent.com/dovydasm/SeoTools-assets/master/restconnector.svg?sanitize=true)
+
 A RestConnector has the following anatomy: 
 
 ```xml
