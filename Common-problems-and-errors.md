@@ -23,4 +23,7 @@ ___
 **Solution:** Check if you have improperly placed eta (`@`) symbol in your `Fetch.Url`, `Compute` and `RazorFunctions` blocks. If you meant to use it as a symbol and not as an operator (for example if you want retrieve URL such as `www.mysite.com/customer=my@email.com`, escape it with another `@` symbol. In this example, the URL would have to be written as `www.mysite.com/customer=my@@email.com`
 ___
 
+**Error:** `Index was outside the bounds of the array`
+**Solution:** If you're using `Select.Connector`, check that the `Select.IdField` and `Select.NameField` attribute values match the `Id` attributes of parsers in the hidden connector.
+
 Experiencing a problem not listed here? Make a post [on our forum](http://community.seotoolsforexcel.com/) and we'll help you solve it.
