@@ -1,10 +1,9 @@
-# Problems
+# Common problems and errors
 
 **Problem:** Connector doesn't show up in connectors list
 
 **Solution:** Make sure that all connectors have unique `Id` attributes.
-
-# Errors
+___
 
 **Error:** `Object reference not set to an instance of an object. Insert values failed.`
 
