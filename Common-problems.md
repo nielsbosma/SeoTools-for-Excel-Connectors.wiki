@@ -25,5 +25,10 @@ ___
 **Error:** `Index was outside the bounds of the array`
 
 **Solution:** If you're using `Select.Connector`, check that the `Select.IdField` and `Select.NameField` attribute values match the `Id` attributes of parsers in the hidden connector.
+___
+**Error:** `Value cannot be null. Parameter name: key`
+
+**Solution** Make sure that all of the elements that should have Ids, have them.
+
 
 Experiencing a problem not listed here? Make a post [on our forum](http://community.seotoolsforexcel.com/) and we'll help you solve it.
