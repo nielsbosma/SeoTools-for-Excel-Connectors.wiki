@@ -26,7 +26,8 @@ A typical Suite for an API with OAuth looks like this:
 
 * [DefaultOAuthAuthenticator](#default-authenticator)
 * [GoogleOAuth2Authenticator](#google-authenticator)
-* [BrowserAuthenticator](#browser-authenticator)          
+* [BrowserAuthenticator](#browser-authenticator)     
+* [ConnectorAuthenticator](#connector-authenticator)
   
 
 ##  <a id="default-authenticator"></a>DefaultOAuthAuthenticator
@@ -82,3 +83,20 @@ Usage:
 ```xml
 <BrowserAuthenticator AuthUrl=".." StayAuthenticated="true" QueryParameter="accesstoken"/>
 ```
+
+##  <a id="connector-authenticator"></a>ConnectorAuthenticator
+
+ConnectorAuthenticator uses connectors (e.g. RestConnector, BrowserConnector) to log in. This is useful when logging in can't be done with any other authenticators, especially when multiple requests are required to log in.
+If the login flow requires multiple requests, you may chain multiple connectors with `<Prepare>`.
+
+
+**Parameters:**
+* **LoginConnector:** The ID of the connector that is used to log in. If you're chaining multiple authenticators, use the one that should be called last.
+* **LogoutConnector:** Connector ID to use to log out (for example, to invalidate an OAuth session).
+* **StayAuthenticated:** If set to false, SeoTools will require the user to re-authenticate after each restart.
+
+```xml
+<ConnectorAuthenticator LoginConnector="AccessToken" StayAuthenticated="true"/>   
+```
+
+**Result:**

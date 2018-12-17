@@ -24,7 +24,7 @@ A RestConnector has the following anatomy:
 </RestConnector>
 ```
 
-* [Fields](#fields)
+* [Attributes](#attributes)
 * [Inner elements](#parameters)
    * [Parameters](#parameters)
      * [Text](#text)
@@ -50,7 +50,7 @@ A RestConnector has the following anatomy:
    * [Fail](#fail)
    * [Prepare](#prepare) (optional)
 
-## <a id="fields"></a>RestConnector Fields
+## <a id="attributes"></a>RestConnector Atributes
 * `Id` **(required)** - A unique connector identifier. Can be the same as Title. 
 * `Title` - A title that will show up in the connector menu. If title is not included, Id will be used instead.
 * `HelpUrl` - URL to a help page for the particular connector. If possible, use a link to a particular endpoint in official API documentation.
